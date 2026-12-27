@@ -1,5 +1,7 @@
 # YaJarvis plugin: OpenCode Go (`opencode-go`)
 
+[![GitHub](https://img.shields.io/badge/GitHub-Sivarius%2Fyajarvis--plugin--opencode--go-blue)](https://github.com/Sivarius/yajarvis-plugin-opencode-go) · сообщество YaJarvis (topic `yajarvis-plugin`)
+
 Текстовая модель (LLM) и распознавание речи (STT) для [YaJarvis](https://github.com/newfpv/YaJarvis) через шлюз **opencode.ai Zen/Go**
 (`https://opencode.ai/zen/go/v1/chat/completions`, OpenAI-совместимый Chat Completions).
 

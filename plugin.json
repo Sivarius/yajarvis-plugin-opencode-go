@@ -1,10 +1,10 @@
 {
   "id": "opencode-go",
   "name": "OpenCode Go",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Текстовая модель и распознавание речи через opencode.ai (Go): DeepSeek, GPT, Claude, Gemini, Grok, Kimi, Qwen и другие — с выбором модели.",
   "author": "sivarius",
-  "homepage": "https://gitea.amakusa.ru/hermes/yajarvis-plugin-opencode-go",
+  "homepage": "https://github.com/Sivarius/yajarvis-plugin-opencode-go",
   "kind": "rust",
   "main": "opencode-go",
   "arch": "arm64",
