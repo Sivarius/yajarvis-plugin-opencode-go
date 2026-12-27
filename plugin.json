@@ -1,7 +1,7 @@
 {
   "id": "opencode-go",
   "name": "OpenCode Go",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Текстовая модель и распознавание речи через opencode.ai (Go): DeepSeek, GPT, Claude, Gemini, Grok, Kimi, Qwen и другие — с выбором модели.",
   "author": "sivarius",
   "homepage": "https://gitea.amakusa.ru/hermes/yajarvis-plugin-opencode-go",
@@ -64,6 +64,13 @@
       "default": "low",
       "options": ["low", "none", "medium", "high", "xhigh", "max"],
       "hint": "low — быстро, для голосового ассистента; none — не думать; high/max — умнее, но дольше. Не все модели поддерживают все уровни."
+    },
+    {
+      "key": "use_profile_model",
+      "label": "Брать модель из профиля ассистента",
+      "type": "bool",
+      "default": false,
+      "hint": "Выключено — всегда используется модель, выбранная здесь (сначала «Своя модель»), даже если ядро подставляет в профиль другую (например, gpt-6-luna от OpenAI). Включите, только если в профиле есть выбор моделей этого плагина и нужно перекрывать выбор по профилю."
     },
     {
       "key": "stt_model",

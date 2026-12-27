@@ -25,6 +25,9 @@ struct Settings {
     stt_model: String,
     stt_model_custom: String,
     stt_prompt: String,
+    /// true — модель из профиля ассистента перекрывает настройки плагина; false (по умолчанию) —
+    /// всегда используется выбор из настроек плагина (ядро может подставлять в профиль чужую модель).
+    use_profile_model: bool,
 }
 
 impl Settings {
@@ -38,13 +41,15 @@ impl Settings {
             stt_model: text("stt_model"),
             stt_model_custom: text("stt_model_custom"),
             stt_prompt: text("stt_prompt"),
+            use_profile_model: m.get("use_profile_model").and_then(Value::as_bool).unwrap_or(false),
         }
     }
 
-    /// Модель из профиля (params.model) важнее своей модели из настроек, она — важнее списка.
+    /// По умолчанию жёстко берём модель из настроек плагина (своя модель важнее списка).
+    /// Модель из профиля (params.model) учитывается только при включённом «Брать модель из профиля».
     fn effective_model(&self, requested: &str) -> String {
         let requested = requested.trim();
-        if !requested.is_empty() {
+        if self.use_profile_model && !requested.is_empty() {
             return requested.to_owned();
         }
         if !self.model_custom.is_empty() {
@@ -58,7 +63,7 @@ impl Settings {
 
     fn effective_stt_model(&self, requested: &str) -> String {
         let requested = requested.trim();
-        if !requested.is_empty() {
+        if self.use_profile_model && !requested.is_empty() {
             return requested.to_owned();
         }
         if !self.stt_model_custom.is_empty() {
@@ -155,6 +160,7 @@ impl State {
             return Err("Нет сообщений для текстовой модели".into());
         }
         let model = s.effective_model(params.get("model").and_then(Value::as_str).unwrap_or(""));
+        eprintln!("opencode-go: текст, модель {model}, effort {}", if s.effort.is_empty() { "по умолчанию" } else { &s.effort });
         let mut body = json!({"model": model, "messages": messages, "stream": false});
         if let Some(tools) = params.get("tools").and_then(Value::as_array)
             && !tools.is_empty()
@@ -211,6 +217,7 @@ impl State {
         let format = if format.is_empty() { "wav" } else { format };
         let language = params.get("language").and_then(Value::as_str).unwrap_or("").trim();
         let model = s.effective_stt_model(params.get("model").and_then(Value::as_str).unwrap_or(""));
+        eprintln!("opencode-go: распознавание речи, модель {model}");
         let mut prompt = if s.stt_prompt.is_empty() { DEFAULT_STT_PROMPT.to_owned() } else { s.stt_prompt.clone() };
         let non_russian = !language.is_empty() && !language.to_ascii_lowercase().starts_with("ru");
         if non_russian && s.stt_prompt == DEFAULT_STT_PROMPT {
