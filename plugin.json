@@ -1,0 +1,94 @@
+{
+  "id": "opencode-go",
+  "name": "OpenCode Go",
+  "version": "1.0.0",
+  "description": "Текстовая модель и распознавание речи через opencode.ai (Go): DeepSeek, GPT, Claude, Gemini, Grok, Kimi, Qwen и другие — с выбором модели.",
+  "author": "sivarius",
+  "homepage": "https://gitea.amakusa.ru/hermes/yajarvis-plugin-opencode-go",
+  "kind": "rust",
+  "main": "opencode-go",
+  "arch": "arm64",
+  "api": 1,
+  "category": "assistant",
+  "icon": "voice",
+  "provides": ["llm", "stt"],
+  "permissions": [],
+  "min_core": "0.10.0",
+  "reboot_on_update": false,
+  "settings": [
+    {
+      "key": "api_key",
+      "label": "API-ключ OpenCode Go",
+      "type": "password",
+      "required": true,
+      "hint": "Ключ из кабинета opencode.ai (подписка Go). Хранится только в настройках колонки."
+    },
+    {
+      "key": "model",
+      "label": "Модель для текста (LLM)",
+      "type": "select",
+      "default": "deepseek-v4.1-flash",
+      "options": [
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-fast",
+        "gpt-6-luna",
+        "claude-haiku-5-5",
+        "gemini-4-argon",
+        "grok-4.7",
+        "kimi-k3.1-pro",
+        "kimi-k3.2-flash",
+        "qwen3.8-flash",
+        "qwen4-max",
+        "minimax-m4",
+        "mimo-v2.6-flash",
+        "hy4-flash",
+        "step-5",
+        "muse-ember-1.1",
+        "subq-savant-1.5",
+        "beam-contributor",
+        "gpt-5.6-luna"
+      ],
+      "hint": "Модель по умолчанию. В профиле ассистента поле «Модель (необязательно)» перекрывает этот выбор."
+    },
+    {
+      "key": "model_custom",
+      "label": "Своя модель (необязательно)",
+      "type": "text",
+      "default": "",
+      "hint": "Имя любой модели из opencode.ai, если её нет в списке выше. Перекрывает список."
+    },
+    {
+      "key": "effort",
+      "label": "Сколько думать (текст)",
+      "type": "select",
+      "default": "low",
+      "options": ["low", "none", "medium", "high", "xhigh", "max"],
+      "hint": "low — быстро, для голосового ассистента; none — не думать; high/max — умнее, но дольше. Не все модели поддерживают все уровни."
+    },
+    {
+      "key": "stt_model",
+      "label": "Модель распознавания речи (STT)",
+      "type": "select",
+      "default": "gemini-4-argon",
+      "options": ["gemini-4-argon"],
+      "hint": "Gemini 4 Argon принимает аудио через чат-API opencode.ai. DeepSeek и другие чисто текстовые модели звук не распознают."
+    },
+    {
+      "key": "stt_model_custom",
+      "label": "Своя модель STT (необязательно)",
+      "type": "text",
+      "default": "",
+      "hint": "Другая аудио-модель opencode.ai (например, mimo-v2.6-flash — может работать нестабильно). Перекрывает список."
+    },
+    {
+      "key": "stt_prompt",
+      "label": "Подсказка для распознавания",
+      "type": "textarea",
+      "default": "Распознай речь из аудио дословно и верни только распознанный текст, без комментариев.",
+      "hint": "Инструкция модели STT. Обычно менять не нужно."
+    }
+  ],
+  "actions": [
+    { "id": "test", "label": "Проверить подключение" }
+  ]
+}
