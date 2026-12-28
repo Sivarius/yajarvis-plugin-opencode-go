@@ -1,8 +1,8 @@
 {
   "id": "opencode-go",
   "name": "OpenCode Go",
-  "version": "1.1.1",
-  "description": "Текстовая модель и распознавание речи через opencode.ai (Go): DeepSeek, GPT, Claude, Gemini, Grok, Kimi, Qwen и другие — с выбором модели.",
+  "version": "1.2.0-panel",
+  "description": "Текст и распознавание речи через opencode.ai (Go) с выбором модели прямо в профиле ассистента. Требует PR в ядро/панель YaJarvis (список моделей плагинов-провайдеров).",
   "author": "sivarius",
   "homepage": "https://github.com/Sivarius/yajarvis-plugin-opencode-go",
   "kind": "rust",
@@ -11,7 +11,10 @@
   "api": 1,
   "category": "assistant",
   "icon": "voice",
-  "provides": ["llm", "stt"],
+  "provides": [
+    "llm",
+    "stt"
+  ],
   "permissions": [],
   "min_core": "0.10.0",
   "reboot_on_update": false,
@@ -62,22 +65,31 @@
       "label": "Сколько думать (текст)",
       "type": "select",
       "default": "low",
-      "options": ["low", "none", "medium", "high", "xhigh", "max"],
+      "options": [
+        "low",
+        "none",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
       "hint": "low — быстро, для голосового ассистента; none — не думать; high/max — умнее, но дольше. Не все модели поддерживают все уровни."
     },
     {
       "key": "use_profile_model",
-      "label": "Брать модель из профиля ассистента",
+      "label": "Брать модель из профиля ассистента (список моделей плагина)",
       "type": "bool",
-      "default": false,
-      "hint": "Выключено — всегда используется модель, выбранная здесь (сначала «Своя модель»), даже если ядро подставляет в профиль другую (например, gpt-6-luna от OpenAI). Включите, только если в профиле есть выбор моделей этого плагина и нужно перекрывать выбор по профилю."
+      "default": true,
+      "hint": "Включено: модель, выбранная в профиле ассистента, перекрывает настройки плагина. Работает только с пропатченной панелью YaJarvis (PR: списки моделей плагинов-провайдеров из select-настроек model/stt_model). На стоковом ядре выключите — тогда используется модель из меню плагина."
     },
     {
       "key": "stt_model",
       "label": "Модель распознавания речи (STT)",
       "type": "select",
       "default": "gemini-4-argon",
-      "options": ["gemini-4-argon"],
+      "options": [
+        "gemini-4-argon"
+      ],
       "hint": "Gemini 4 Argon принимает аудио через чат-API opencode.ai. DeepSeek и другие чисто текстовые модели звук не распознают."
     },
     {
@@ -96,6 +108,9 @@
     }
   ],
   "actions": [
-    { "id": "test", "label": "Проверить подключение" }
+    {
+      "id": "test",
+      "label": "Проверить подключение"
+    }
   ]
 }
