@@ -70,3 +70,13 @@ cargo check
 
 Веб-панель → «Подключения» → «Плагины» → загрузить ZIP (или `POST /api/plugins/upload` с cookie панели и `X-Jarvis: 1`),
 затем «Настроить» → вставить API-ключ → «Проверить подключение».
+
+## Станции на Android
+
+Для Яндекс Станции 1 на Android нужен отдельный пакет `jarvis-plugin-android-arm64.zip`: программа для Linux-станций на Android не подходит. Пакет собирается из готового `jarvis-plugin-arm64.zip`, нужен Android NDK r25 или новее:
+
+```sh
+sh scripts/android.sh путь/к/jarvis-plugin-arm64.zip
+```
+
+Релизный workflow добавляет этот пакет в релиз сам.
